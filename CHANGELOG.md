@@ -7,6 +7,23 @@ procedimiento para publicar una versión está en
 
 ## [No publicado]
 
+Actualización de dependencias de desarrollo con correcciones de seguridad. No
+hay migraciones nuevas, cambios de esquema ni cambios de comportamiento en la
+aplicación desplegada.
+
+### Seguridad
+
+- **`ws` 8.21.0 → 8.23.1**, dependencia transitiva de `miniflare` (herramientas
+  de desarrollo). Cierra `GHSA-37g9-w4hg-h9qr` / `CVE-2026-140009`, una
+  denegación de servicio por agotamiento de memoria al responder
+  automáticamente a tramas `ping`. El Worker desplegado no usa `ws`.
+
+### Cambiado
+
+- **`wrangler` 4.156.0 → 4.173.1** y **`@cloudflare/vitest-plugin` 1.4.11 →
+  1.11.3**, herramientas de desarrollo y despliegue, que arrastran
+  `miniflare` 5.20261023.3-beta → 5.20261208.1.
+
 ## [0.4.1] - 2026-11-16
 
 Actualización de dependencias con correcciones de seguridad. **Actualizar no
