@@ -7,9 +7,11 @@ procedimiento para publicar una versión está en
 
 ## [No publicado]
 
-Actualización de dependencias de desarrollo con correcciones de seguridad. No
-hay migraciones nuevas, cambios de esquema ni cambios de comportamiento en la
-aplicación desplegada.
+## [0.4.2] - 2026-12-11
+
+Actualización de dependencias. **Actualizar no exige ninguna acción**: no hay
+migraciones nuevas, cambios de esquema ni pasos manuales, y el comportamiento de
+la aplicación es el mismo.
 
 ### Seguridad
 
@@ -20,9 +22,23 @@ aplicación desplegada.
 
 ### Cambiado
 
+- **`hono` 4.13.16 → 5.0.1.** La versión 5 es ESM puro, saca los adaptadores de
+  ejecución a paquetes `@hono/*` (aquí no se usaba ninguno) y cambia algunas
+  APIs: `c.req.json()` devuelve `unknown`, `c.json()` lanza si el valor no es
+  serializable y las cookies firmadas incluyen el nombre en la firma. Este
+  proyecto no usa cookies firmadas ni `mount()`, y tipos, compilación y pruebas
+  pasan sin cambios en el código.
+- **`vitest` 4.1.12 → 5.1.2** y **`vite` 8.3.4 → 8.4.2**, herramientas de
+  pruebas y compilación.
+- **`@vitejs/plugin-react` 6.1.2 → 6.3.1**, **`tailwindcss` y
+  `@tailwindcss/vite` 4.3.3 → 4.3.5**, **`@cloudflare/workers-types`
+  5.20261016.1 → 5.20261209.1** y **`@types/react` 19.3.0 → 19.3.3**.
 - **`wrangler` 4.156.0 → 4.173.1** y **`@cloudflare/vitest-plugin` 1.4.11 →
-  1.11.3**, herramientas de desarrollo y despliegue, que arrastran
-  `miniflare` 5.20261023.3-beta → 5.20261208.1.
+  1.11.3**, que arrastran `miniflare` 5.20261023.3-beta → 5.20261208.1.
+- **Plantilla de despliegue** (`deploy/deploy.example.yml`): `checkout` y
+  `setup-node` pasan a `@v7`, la misma versión que usa la integración continua.
+- **Node.js mínimo 22.12** (`engines`), que es lo que exigen `hono` 5 y
+  `vitest` 5. El archivo `.nvmrc` ya apunta a la línea 22.
 
 ## [0.4.1] - 2026-11-16
 
